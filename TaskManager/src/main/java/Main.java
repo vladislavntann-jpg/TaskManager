@@ -20,7 +20,10 @@ public class Main {
         System.out.println(epicTask);
         manager.deleteSubtask(subtask.getId());
         System.out.println(epicTask);
-
+        manager.getEpic(epicTask.getId());
+        manager.getEpic(epicTask.getId());
+        manager.getEpic(epicTask.getId());
+        System.out.println(manager.getHistory());
         //epicTask.updateEpicStatus();
 
     }

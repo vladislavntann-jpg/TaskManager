@@ -33,6 +33,12 @@ public class InMemoryTaskManager implements TaskManager {
     }
 
     @Override
+    public Task createTask(Task task) {
+        tasks.put(task.getId(), task);
+        return task;
+    }
+
+    @Override
     public Subtask createSubtask(String name, String description, Long epicId) {
         EpicTask epicTask = epicTasks.get(epicId);
         if (epicTask == null) {
@@ -56,6 +62,16 @@ public class InMemoryTaskManager implements TaskManager {
         EpicTask epicTask = epicTasks.get(subtask.getParentId());
         epicTask.removeSubtask(id);
         epicTask.updateEpicStatus(subTasks);
+        historyManager.remove(id);
+    }
+
+    @Override
+    public void deleteTask(Long id) {
+        Task task = tasks.remove(id);
+        if (task == null) {
+            return;
+        }
+        historyManager.remove(id);
     }
 
     @Override
@@ -67,8 +83,11 @@ public class InMemoryTaskManager implements TaskManager {
         }
         List<Long> subtaskIds = epicTask.getSubtasks();
         for (long subtaskId : subtaskIds) {
+            historyManager.remove(subtaskId);
             subTasks.remove(subtaskId);
         }
+        historyManager.remove(id);
+
     }
 
     @Override
@@ -95,8 +114,12 @@ public class InMemoryTaskManager implements TaskManager {
         epicTasks.get(savedSubtask.getParentId()).updateEpicStatus(subTasks);
     }
 
+
     @Override
     public void deleteAllSubtasks() {
+        for (Subtask subtask : subTasks.values()) {
+            historyManager.remove(subtask.getId());
+        }
         subTasks.clear();
         for (EpicTask epicTask : epicTasks.values()) {
             epicTask.removeAllSubtasks();
@@ -108,12 +131,16 @@ public class InMemoryTaskManager implements TaskManager {
 
     @Override
     public void deleteAllEpicTasks() {
+        for (Subtask subtask : subTasks.values()) {
+            historyManager.remove(subtask.getId());
+        }
+        for (EpicTask epicTask : epicTasks.values()) {
+            historyManager.remove(epicTask.getId());
+        }
         epicTasks.clear();
         subTasks.clear();
 
-
     }
-
 
 
     @Override
@@ -150,4 +177,6 @@ public class InMemoryTaskManager implements TaskManager {
         historyManager.addToHistory(task);
         return task;
     }
+
+
 }

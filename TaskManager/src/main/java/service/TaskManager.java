@@ -9,6 +9,7 @@ import java.util.List;
 public interface TaskManager {
 
     Task createTask(String name, String description);
+    Task createTask(Task task);
     EpicTask createEpicTask(String name, String description);
     Subtask createSubtask(String name, String description, Long epicId);
     void deleteSubtask(long id);
@@ -22,4 +23,6 @@ public interface TaskManager {
     Subtask getSubtask(long id);
     EpicTask getEpic(long id);
     Task getTask(long id);
+
+    void deleteTask(Long id);
 }

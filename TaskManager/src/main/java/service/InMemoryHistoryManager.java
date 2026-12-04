@@ -8,19 +8,14 @@ import java.util.List;
 public class InMemoryHistoryManager implements HistoryManager {
 
     private List<Task> taskHistory = new ArrayList();
-    private final static int LIMIT = 10;
 
     @Override
     public void addToHistory(Task task) {
         if (task == null) {
             return;
         }
-        if (taskHistory.size() == LIMIT) {
-            taskHistory.remove(0);
-        }
-//        if (taskHistory.contains(task)){
-//            taskHistory.remove(task);
-//        }
+
+        remove(task.getId());
 
         taskHistory.add(task);
     }
@@ -31,5 +26,13 @@ public class InMemoryHistoryManager implements HistoryManager {
         return new ArrayList<>(taskHistory);
     }
 
-
+    @Override
+    public void remove(long id) {
+        for(int i = 0; i < taskHistory.size(); i++){
+            if(taskHistory.get(i).getId() == id){
+                taskHistory.remove(i);
+                return;
+            }
+        }
+    }
 }
