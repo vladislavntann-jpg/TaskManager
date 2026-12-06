@@ -105,7 +105,7 @@ public class InMemoryTaskManager implements TaskManager {
     @Override
     public void updateSubtask(Subtask subtask) {
         Subtask savedSubtask = subTasks.get(subtask.getId());
-        if (savedSubtask == null || savedSubtask.getParentId() != subtask.getParentId()) {
+        if (savedSubtask == null || !savedSubtask.getParentId().equals(subtask.getParentId())) {
             return;
         }
         savedSubtask.setName(subtask.getName());
